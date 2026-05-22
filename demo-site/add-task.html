@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>タスク追加 - TaskFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-brand">📋 TaskFlow</a>
+    <ul class="nav-links">
+      <li><a href="index.html">ホーム</a></li>
+      <li><a href="tasks.html">タスク一覧</a></li>
+      <li><a href="add-task.html">タスク追加</a></li>
+    </ul>
+    <div class="nav-user">
+      <span id="nav-user-name"></span>
+      <button id="logout-btn">ログアウト</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <div>
+        <h1>タスクを追加</h1>
+        <p>新しいタスクを作成してください</p>
+      </div>
+    </div>
+
+    <div class="card add-task-card">
+      <h2>タスクの詳細</h2>
+      <form id="add-task-form">
+        <div class="form-group">
+          <label for="title">タイトル <span style="color:var(--danger)">*</span></label>
+          <input type="text" id="title" name="title" class="form-control"
+            placeholder="タスクのタイトルを入力" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">説明</label>
+          <textarea id="description" name="description" class="form-control"
+            rows="3" placeholder="タスクの詳細な説明を入力（任意）"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="priority">優先度</label>
+            <select id="priority" name="priority" class="form-control">
+              <option value="medium">中</option>
+              <option value="high">高</option>
+              <option value="low">低</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="due-date">期限日</label>
+            <input type="date" id="due-date" name="due-date" class="form-control">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">タスクを追加</button>
+          <button type="button" id="cancel-btn" class="btn btn-outline">キャンセル</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>initAddTask();</script>
+</body>
+</html>

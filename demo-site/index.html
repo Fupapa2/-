@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - タスク管理アプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-brand">📋 TaskFlow</a>
+    <ul class="nav-links">
+      <li><a href="index.html">ホーム</a></li>
+      <li><a href="tasks.html">タスク一覧</a></li>
+      <li><a href="add-task.html">タスク追加</a></li>
+    </ul>
+    <div class="nav-user">
+      <span id="nav-user-name"></span>
+      <button id="logout-btn" style="display:none">ログアウト</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <h1>タスク管理を<br>シンプルに</h1>
+      <p>TaskFlowで日々のタスクを整理し、チームの生産性を向上させましょう。</p>
+      <a id="cta-btn" href="login.html" class="btn btn-primary" style="font-size:1rem;padding:0.75rem 2rem;">
+        始める
+      </a>
+    </div>
+
+    <div class="features">
+      <div class="feature-card">
+        <div class="icon">✅</div>
+        <h3>タスク管理</h3>
+        <p>タスクの作成・編集・完了管理を直感的なUIで操作できます</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🎯</div>
+        <h3>優先度設定</h3>
+        <p>高・中・低の優先度でタスクを分類し、重要なことに集中できます</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🔍</div>
+        <h3>フィルター・検索</h3>
+        <p>ステータスや優先度でフィルタリングし、必要なタスクをすぐに見つけられます</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📊</div>
+        <h3>進捗確認</h3>
+        <p>完了済み・未完了のタスク数をひと目で把握できます</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>initHome();</script>
+</body>
+</html>
