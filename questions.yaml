@@ -1,0 +1,112 @@
+questions:
+  - id: "q001"
+    category: "ファイルシステム"
+    question: "ファイルパーミッション「rwxr-xr--」を8進数で表すと？"
+    choices:
+      - "751"
+      - "754"
+      - "764"
+      - "744"
+    answer: 1
+    explanation: >
+      rwx=4+2+1=7、r-x=4+0+1=5、r--=4+0+0=4 なので 754 が正解です。
+      各ビットは読み取り(4)・書き込み(2)・実行(1)を表します。
+      chmod 754 file で同じパーミッションを設定できます。
+
+  - id: "q002"
+    category: "パッケージ管理"
+    question: "Debian/Ubuntu系でインストール済みパッケージを一覧表示するコマンドはどれか？"
+    choices:
+      - "rpm -qa"
+      - "dpkg -l"
+      - "yum list installed"
+      - "pacman -Q"
+    answer: 1
+    explanation: >
+      dpkg -l はDebian系のパッケージ管理ツールで、インストール済みパッケージを一覧表示します。
+      rpm -qa はRPM系（Red Hat/CentOS）、yum はRed Hat/CentOS系、
+      pacman はArch Linux用のコマンドです。
+
+  - id: "q003"
+    category: "プロセス管理"
+    question: "実行中のプロセスをリアルタイムで監視するコマンドはどれか？"
+    choices:
+      - "ps aux"
+      - "jobs"
+      - "top"
+      - "pgrep"
+    answer: 2
+    explanation: >
+      top コマンドはCPU使用率・メモリ使用率などをリアルタイムで更新表示します。
+      ps aux はある時点のスナップショット表示、jobs はシェルのバックグラウンドジョブ確認、
+      pgrep はプロセス名からPIDを検索するコマンドです。
+
+  - id: "q004"
+    category: "シェルコマンド"
+    question: "テキストファイル「access.log」の末尾20行を表示するコマンドはどれか？"
+    choices:
+      - "head -20 access.log"
+      - "tail -20 access.log"
+      - "cat -20 access.log"
+      - "less +20 access.log"
+    answer: 1
+    explanation: >
+      tail -n 20（または tail -20）で末尾20行を表示できます。
+      tail -f を使うとリアルタイムに追記を監視できるためログ監視で頻繁に使われます。
+      head -20 は先頭20行、cat -20 は無効な構文です。
+
+  - id: "q005"
+    category: "ネットワーク"
+    question: "LinuxでシステムのネットワークインターフェースとIPアドレスを確認するコマンドとして正しいものはどれか？"
+    choices:
+      - "netstat -r"
+      - "route -n"
+      - "ip addr show"
+      - "arp -a"
+    answer: 2
+    explanation: >
+      ip addr show（または ip a）でネットワークインターフェースとIPアドレスを確認できます。
+      旧来の ifconfig も同様の目的で使われますが、現代のLinuxでは ip コマンドが推奨されます。
+      netstat -r と route -n はルーティングテーブル表示、arp -a はARPキャッシュ表示です。
+
+  - id: "q006"
+    category: "ファイルシステム"
+    question: "カレントディレクトリ以下のすべてのファイルとディレクトリを再帰的に表示するコマンドはどれか？"
+    choices:
+      - "ls -la"
+      - "ls -R"
+      - "find . -name '*'"
+      - "du -a"
+    answer: 1
+    explanation: >
+      ls -R（--recursive）でカレントディレクトリ以下を再帰的に一覧表示します。
+      ls -la は隠しファイルを含む詳細表示（再帰なし）、
+      find . は条件検索向き、du -a はディスク使用量表示です。
+
+  - id: "q007"
+    category: "プロセス管理"
+    question: "プロセスID(PID)が 1234 のプロセスを強制終了するコマンドはどれか？"
+    choices:
+      - "kill 1234"
+      - "kill -9 1234"
+      - "killall 1234"
+      - "pkill -9 1234"
+    answer: 1
+    explanation: >
+      kill -9 1234 は SIGKILL シグナルを送り、プロセスを強制終了します。
+      kill 1234（シグナル省略時はSIGTERM）は正常終了を要求しますがプロセスが無視できます。
+      killall はプロセス名指定、pkill はパターンマッチで終了させます。
+
+  - id: "q008"
+    category: "シェルコマンド"
+    question: "標準出力と標準エラー出力を両方ともファイル「out.log」にリダイレクトするコマンドはどれか？"
+    choices:
+      - "command > out.log"
+      - "command 2> out.log"
+      - "command > out.log 2>&1"
+      - "command | out.log"
+    answer: 2
+    explanation: >
+      command > out.log 2>&1 で標準出力(1)をファイルへ、標準エラー(2)を標準出力(1)へリダイレクトします。
+      > out.log は標準出力のみ、2> out.log は標準エラーのみ、
+      | はパイプでプロセスに接続するため out.log はコマンドとして解釈されます。

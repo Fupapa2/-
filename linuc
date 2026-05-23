@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# linuc — LinuC Level 1 学習CLIツールのラッパー
+exec python3 "$(dirname "$0")/linuc.py" "$@"
