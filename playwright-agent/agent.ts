@@ -263,6 +263,40 @@ const SYSTEM_PROMPT = `あなたはPlaywrightを使ってブラウザを操作�
 
 タスクを完了したら、最後に「タスク完了:」で始まる報告メッセージを出力してください。`;
 
+// ---- Browser path resolver ----
+function resolveBrowserPath(headed: boolean): string | undefined {
+  // 1. Explicit env var (highest priority)
+  if (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH) {
+    return process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
+  }
+
+  // 2. Common system Chrome/Edge paths (Windows / macOS / Linux)
+  const candidates = [
+    // Windows - Chrome
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    // Windows - Edge
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+    // macOS - Chrome
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    // macOS - Edge
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    // Linux
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium-browser',
+    '/usr/bin/chromium',
+    // Cloud environment headless_shell (headless only)
+    ...(!headed ? ['/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'] : []),
+  ];
+
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+
+  return undefined; // Let playwright use its own installed browser
+}
+
 // ---- Demo tasks ----
 const DEMO_TASKS = [
   'ログインページにアクセスして、admin@example.com とpassword123でログインしてください。ログイン後、タスク一覧ページに移動して現在のタスク一覧を確認してください。',
@@ -286,9 +320,8 @@ async function runAgent(task: string, headed: boolean): Promise<void> {
 
   const client = new Anthropic({ apiKey });
 
-  // Use pre-installed headless_shell when available (cloud environment)
-  const HEADLESS_SHELL = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
-  const executablePath = (!headed && fs.existsSync(HEADLESS_SHELL)) ? HEADLESS_SHELL : undefined;
+  // Resolve browser executable: env var → common system paths → cloud path → playwright default
+  const executablePath = resolveBrowserPath(headed);
 
   const browser: Browser = await chromium.launch({ headless: !headed, executablePath });
   const page: Page = await browser.newPage();
