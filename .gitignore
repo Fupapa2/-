@@ -2,3 +2,4 @@ node_modules/
 playwright-agent/screenshots/
 .env
 *.png
+*.zip
