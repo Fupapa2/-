@@ -149,7 +149,7 @@ async function executeTool(
   name: string,
   args: Record<string, unknown>,
   screenshotDir: string,
-): Promise<{ text?: string; image?: { type: 'base64'; media_type: string; data: string } }> {
+): Promise<{ text?: string; image?: { type: 'base64'; media_type: 'image/png'; data: string } }> {
   switch (name) {
     case 'navigate': {
       const url = String(args.url);
@@ -165,7 +165,7 @@ async function executeTool(
       const base64 = buffer.toString('base64');
       log('SCREENSHOT', c.blue, `保存: ${filepath}`);
       return {
-        image: { type: 'base64', media_type: 'image/png', data: base64 },
+        image: { type: 'base64' as const, media_type: 'image/png' as const, data: base64 },
       };
     }
 

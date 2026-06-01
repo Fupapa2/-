@@ -7,10 +7,14 @@
     "agent": "tsx agent.ts",
     "agent:demo": "tsx agent.ts --demo",
     "agent:headed": "tsx agent.ts --headed",
+    "agent:azure": "tsx agent-azure.ts",
+    "agent:azure:demo": "tsx agent-azure.ts --demo",
+    "agent:azure:headed": "tsx agent-azure.ts --headed",
     "serve": "npx --yes http-server ../demo-site -p 3000 -c-1 --cors"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
+    "openai": "^6.39.1",
     "playwright": "^1.47.0"
   },
   "devDependencies": {
